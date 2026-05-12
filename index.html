@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Voxel — a tiny Minecraft</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #87ceeb; font-family: monospace; color: white; }
+    canvas { display: block; }
+
+    #crosshair {
+      position: fixed; left: 50%; top: 50%;
+      width: 20px; height: 20px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    #crosshair::before, #crosshair::after {
+      content: ''; position: absolute; background: white; mix-blend-mode: difference;
+    }
+    #crosshair::before { left: 9px; top: 0; width: 2px; height: 20px; }
+    #crosshair::after  { left: 0; top: 9px; width: 20px; height: 2px; }
+
+    #hotbar {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 4px; padding: 4px;
+      background: rgba(0, 0, 0, 0.45); border-radius: 6px;
+    }
+    .slot {
+      position: relative;
+      width: 48px; height: 48px;
+      border: 2px solid #444; border-radius: 4px;
+      box-sizing: border-box;
+    }
+    .slot .num {
+      position: absolute; bottom: 1px; right: 3px;
+      font-size: 11px; text-shadow: 1px 1px 1px #000;
+      pointer-events: none;
+    }
+    .slot.selected { border-color: white; box-shadow: 0 0 6px white; }
+
+    #status {
+      position: fixed; top: 8px; left: 8px;
+      font-size: 13px; text-shadow: 1px 1px 2px black;
+      pointer-events: none;
+    }
+    #help {
+      position: fixed; top: 8px; right: 8px;
+      font-size: 12px; text-align: right;
+      text-shadow: 1px 1px 2px black;
+      pointer-events: none;
+      line-height: 1.4;
+    }
+
+    #overlay {
+      position: fixed; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0, 0, 0, 0.55);
+      font-family: sans-serif;
+      cursor: pointer;
+      z-index: 10;
+    }
+    #overlay .box {
+      background: #222; padding: 24px 32px; border-radius: 8px;
+      text-align: center; max-width: 420px;
+    }
+    #overlay h2 { margin: 0 0 12px; }
+    #overlay p { margin: 6px 0; opacity: 0.8; font-size: 14px; }
+    #overlay button {
+      margin-top: 12px; padding: 8px 14px;
+      background: #444; color: white; border: 1px solid #666;
+      border-radius: 4px; cursor: pointer; font: inherit;
+    }
+    #overlay button:hover { background: #555; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="status"></div>
+  <div id="help">
+    WASD move &middot; Space jump &middot; Shift sprint<br>
+    F toggle fly &middot; 1-9 hotbar &middot; Wheel cycle<br>
+    LMB break &middot; RMB place &middot; Esc release mouse
+  </div>
+  <div id="crosshair"></div>
+  <div id="hotbar"></div>
+
+  <div id="overlay">
+    <div class="box">
+      <h2>Voxel World</h2>
+      <p>Click to lock the mouse and play.</p>
+      <p style="font-size:12px;opacity:0.6">Your edits save to this browser automatically.</p>
+      <button id="resetBtn">New world (delete save)</button>
+    </div>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
